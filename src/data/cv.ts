@@ -17,11 +17,7 @@ export const cv = {
     { period: '[20XX]–[20XX]', title: 'Toagosei Co., Ltd.', detail: '[Position]' },
   ] as CvEntry[],
   education: [
-    {
-      period: '2019',
-      title: 'Ph.D., Osaka University',
-      detail: 'Thesis: Pore Effects and Local Viscoelasticity at Resin-Metal Interfaces Studied by MD Simulation',
-    },
+    { period: '2019', title: 'Ph.D., Osaka University' },
   ] as CvEntry[],
   awards: [] as CvEntry[],
   skills: [

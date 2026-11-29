@@ -103,14 +103,6 @@ export const publications: Publication[] = [
     selected: true,
     links: [{ label: 'DOI', href: 'https://doi.org/10.1063/1.5109599' }],
   },
-  {
-    title: 'Pore Effects and Local Viscoelasticity at Resin-Metal Interfaces Studied by MD Simulation',
-    authors: ['H. Mori'],
-    venue: 'Ph.D. thesis, Osaka University',
-    year: 2019,
-    type: 'thesis',
-    links: [{ label: 'DOI', href: 'https://doi.org/10.18910/76211' }],
-  },
   // ---- 2018 ----
   {
     title: 'Efficient scheme for calculating work of adhesion between a liquid and polymer-grafted substrate',
