@@ -14,7 +14,9 @@ const talks: CvEntry[] = publications
 const sections: { title: string; entries: CvEntry[] }[] = [
   { title: 'Positions', entries: cv.positions },
   { title: 'Education', entries: cv.education },
-  { title: 'Awards & grants', entries: cv.awards },
+  { title: 'Projects', entries: cv.projects },
+  { title: 'Awards', entries: cv.awards },
+  { title: 'Patents', entries: cv.patents },
   { title: 'Invited talks', entries: talks },
 ].filter((s) => s.entries.length > 0);
 ---

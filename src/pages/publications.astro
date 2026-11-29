@@ -11,6 +11,7 @@ const plural: Record<PubType, string> = {
   preprint: 'Preprints',
   manuscript: 'Manuscripts',
   thesis: 'Thesis',
+  report: 'Reports',
   article: 'Articles (in Japanese)',
   conference: 'Conference papers',
   talk: 'Talks',
@@ -33,7 +34,7 @@ const profiles = profile.links.filter((l) => (l.icon === 'scholar' || l.icon ===
 <Base title="Publications" description={`Publications and talks by ${profile.name}.`}>
   <h1 class="page-title">Publications</h1>
   <p class="page-lead">
-    Journal articles, preprints and articles, newest first.
+    Journal articles, preprints, reports and articles, newest first.
     {
       profiles.length > 0 && (
         <>

@@ -10,19 +10,20 @@ export const profile = {
   /** To show a photo, put it in src/assets/ and import it here, e.g.
    *  import photo from '../assets/photo.jpg';  then  photo: photo as ImageMetadata | undefined */
   photo: undefined as ImageMetadata | undefined,
-  position: '[Position]',
+  position: 'Researcher / Engineering Manager',
   /** One line each under the position in the sidebar. */
   affiliation: ['Preferred Networks, Inc.'],
   /** Empty hides the location line. */
   location: '',
   bio: [
     'I work on molecular simulation of polymers and interfaces, combining universal machine-learning interatomic potentials with molecular dynamics, and on software for seeing and interacting with simulations: a molecular viewer that runs in notebooks, browsers and editors, and real-time interactive molecular dynamics.',
-    'Before joining Preferred Networks, I worked in industry on adhesives and on resin–metal interfaces for automotive electronics, and received my Ph.D. from Osaka University in 2019 for molecular dynamics studies of those interfaces.',
+    'I joined Preferred Networks in 2023 after thirteen years in industry: adhesive research at Toagosei and materials engineering at DENSO, during which I received my Ph.D. in engineering science from Osaka University (2019) for molecular dynamics studies of resin–metal interfaces. Since 2020 I have also worked as an independent technical consultant.',
   ],
   /** Sidebar links. A link with an empty href is not shown. */
   links: [
     { label: 'GitHub', href: 'https://github.com/hodakamori', icon: 'github' },
     { label: 'ORCID', href: 'https://orcid.org/0009-0006-2647-576X', icon: 'orcid' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hodaka-mori-146b61ba/', icon: 'linkedin' },
     { label: 'Google Scholar', href: '', icon: 'scholar' },
     { label: 'Email', href: '', icon: 'mail' },
   ],
@@ -47,7 +48,7 @@ export const profile = {
 };
 
 /** Business name for consulting work. Empty leaves it out of the text. */
-const businessName = '';
+const businessName = 'Tech Office Mori';
 const through = businessName ? `, through ${businessName}` : '';
 const Through = businessName ? `Through ${businessName}, I` : 'I';
 

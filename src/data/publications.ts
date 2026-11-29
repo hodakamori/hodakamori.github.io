@@ -1,7 +1,7 @@
 // Your name as it appears in author lists; it is highlighted automatically.
 export const me = 'H. Mori';
 
-export type PubType = 'journal' | 'conference' | 'preprint' | 'manuscript' | 'thesis' | 'article' | 'talk';
+export type PubType = 'journal' | 'conference' | 'preprint' | 'manuscript' | 'thesis' | 'report' | 'article' | 'talk';
 
 /** Order here is the order of the filter buttons on the Publications page. */
 export const typeLabels: Record<PubType, string> = {
@@ -9,6 +9,7 @@ export const typeLabels: Record<PubType, string> = {
   preprint: 'Preprint',
   manuscript: 'Manuscript',
   thesis: 'Doctoral thesis',
+  report: 'Report',
   article: 'Article (in Japanese)',
   conference: 'Conference paper',
   talk: 'Talk',
@@ -102,6 +103,13 @@ export const publications: Publication[] = [
     type: 'journal',
     selected: true,
     links: [{ label: 'DOI', href: 'https://doi.org/10.1063/1.5109599' }],
+  },
+  {
+    title: 'MD Analysis of Adhesion Mechanism between Resin and Metal Surface',
+    authors: ['H. Mori'],
+    venue: 'HPCI User Report (project hp180045)',
+    year: 2019,
+    type: 'report',
   },
   // ---- 2018 ----
   {
