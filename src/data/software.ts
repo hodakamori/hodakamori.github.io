@@ -60,9 +60,8 @@ export const software: Software[] = [
     tags: ['Python', 'OpenMM', 'WebSocket', 'TypeScript'],
     role: 'Creator',
     license: 'MIT',
-    note: 'Private repository',
-    // The repository is private for now; add its link here once it is public.
-    links: [],
+    // The source repository is private; link the hosted app instead.
+    links: [{ label: 'App', href: 'https://livemd.tech-office-mori.com/' }],
     image: livemdImg,
     imageAlt: 'A gold nanowire being stretched in the LiveMD studio',
     imagePosition: '30% center',
