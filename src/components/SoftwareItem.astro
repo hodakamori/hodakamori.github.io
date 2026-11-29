@@ -27,12 +27,15 @@ const { item, detailed = false, label, links = true } = Astro.props;
           style={item.imagePosition ? `object-position:${item.imagePosition}` : undefined}
         />
       ) : (
-        <Icon name="hexagon" class="thumb-icon" />
+        <Icon name={item.icon ?? 'hexagon'} class="thumb-icon" />
       )
     }
   </div>
   <div>
-    <h3 class="sn">{item.name}<span>{label ?? item.tagline}</span></h3>
+    <h3 class="sn">
+      {item.name}<span>{label ?? item.tagline}</span>
+      {item.note && <em class="sw-note">{item.note}</em>}
+    </h3>
     <p class="sd">{item.description}</p>
     {
       detailed && item.highlights && (
@@ -49,12 +52,12 @@ const { item, detailed = false, label, links = true } = Astro.props;
           {item.tags.map((t) => (
             <span>{t}</span>
           ))}
-          <span>{item.license}</span>
+          {item.license && <span>{item.license}</span>}
         </div>
       )
     }
     {
-      links && (
+      links && item.links.length > 0 && (
         <div class="btns">
           {item.links.map((l) => (
             <a href={l.href}>{l.label}</a>

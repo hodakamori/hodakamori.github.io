@@ -8,9 +8,11 @@ import { isTodo } from '../lib/site';
 
 const plural: Record<PubType, string> = {
   journal: 'Journal articles',
-  conference: 'Conference papers',
   preprint: 'Preprints',
   manuscript: 'Manuscripts',
+  thesis: 'Thesis',
+  article: 'Articles (in Japanese)',
+  conference: 'Conference papers',
   talk: 'Talks',
 };
 const types = (Object.keys(typeLabels) as PubType[]).filter((t) => publications.some((p) => p.type === t));
@@ -25,16 +27,27 @@ const years = [...groups.keys()].sort((a, b) => {
   if (isTodo(a) !== isTodo(b)) return isTodo(a) ? 1 : -1;
   return Number(b) - Number(a);
 });
-const scholar = profile.links.find((l) => l.icon === 'scholar');
-const orcid = profile.links.find((l) => l.icon === 'orcid');
+const profiles = profile.links.filter((l) => (l.icon === 'scholar' || l.icon === 'orcid') && l.href);
 ---
 
 <Base title="Publications" description={`Publications and talks by ${profile.name}.`}>
   <h1 class="page-title">Publications</h1>
   <p class="page-lead">
-    Journal articles, manuscripts and talks. Also on{' '}
-    {scholar?.href ? <a href={scholar.href}>Google Scholar</a> : <span class="todo">Google Scholar</span>}{' '}and{' '}
-    {orcid?.href ? <a href={orcid.href}>ORCID</a> : <span class="todo">ORCID</span>}.
+    Journal articles, preprints, theses and articles, newest first.
+    {
+      profiles.length > 0 && (
+        <>
+          {' '}Also on{' '}
+          {profiles.map((l, i) => (
+            <>
+              {i > 0 && ' and '}
+              <a href={l.href}>{l.label}</a>
+            </>
+          ))}
+          .
+        </>
+      )
+    }
   </p>
 
   <div class="filters" role="group" aria-label="Filter by type">

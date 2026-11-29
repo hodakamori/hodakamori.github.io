@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/site';
+---
+
+<Base title="Page not found">
+  <h1 class="page-title">Page not found</h1>
+  <p class="page-lead">
+    The page you were looking for does not exist. Go to the <a href={withBase('/')}>top page</a>.
+  </p>
+</Base>
+
+<script is:inline>
+  // The megane docs used to live at hodakamori.github.io/megane/; send old links to their new home.
+  (function () {
+    var p = location.pathname;
+    if (p === '/megane' || p.indexOf('/megane/') === 0) {
+      location.replace('https://megane-labs.github.io' + p + location.search + location.hash);
+    }
+  })();
+</script>

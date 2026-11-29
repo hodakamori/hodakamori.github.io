@@ -29,18 +29,20 @@ npm run build      # static build into dist/
 | Name, position, affiliation, links, about, research themes | `src/data/profile.ts` (`profile`) |
 | Business name, contact email, services, "how it works" steps, availability | `src/data/profile.ts` (`business`) |
 | Publications and talks | `src/data/publications.ts` |
-| Software | `src/data/software.ts` |
+| Software (`image` from `src/assets/`, or an `icon`) | `src/data/software.ts` |
 | Positions, education, awards, skills, PDF | `src/data/cv.ts` |
 | Blog posts | `src/content/blog/*.md` |
 
 - **Placeholders** are written in `[brackets]`, as a whole value or mid-sentence, and render as grey italic text.
   Replace them and drop the brackets. Find what is left with `grep -rn '\[' src/data`.
 - **Photo**: put it in `src/assets/` and set `photo` in `profile.ts` (instructions in the comment there). Without one, the initials are shown.
-- **Contact**: set `business.email`; until then the "Get in touch" buttons are shown as dashed placeholders.
+- **Contact**: set `business.email` to show the "Get in touch" buttons; set the business name in `profile.ts` (`businessName`) to mention it in the text.
+- **Hidden when empty**: sidebar links with an empty `href`, `profile.location`, `cv.pdf`, and CV sections with no entries.
 - **Availability box**: set `business.available` to `false` to hide it.
 - **Publications**: one object per entry. `type` is `journal` / `conference` / `preprint` / `manuscript` / `talk`.
   `selected: true` shows it on the top page; `note: 'Invited'` on a talk also lists it under "Invited talks" in the CV.
 - **CV PDF**: put the file in `public/` (e.g. `public/cv.pdf`) and set `cv.pdf = '/cv.pdf'`.
+- **Old megane docs links**: `src/pages/404.astro` forwards `/megane/...` to https://megane-labs.github.io/megane/.
 - **Colour**: change `--accent` and `--accent-soft` at the top of `src/styles/global.css`.
 
 ## Blog

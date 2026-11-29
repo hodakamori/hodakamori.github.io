@@ -80,20 +80,35 @@ const year = new Date().getFullYear();
         </div>
         <p class="name">{profile.name}</p>
         <T as="p" class="position" v={profile.position} />
-        <p class="affil"><T v={profile.department} /><br /><T v={profile.university} /></p>
-        <ul class="ilinks">
+        <p class="affil">
           {
-            profile.links.map((l) => (
-              <li>
-                <Icon name={l.icon} />
-                {l.href ? <a href={l.href}>{l.label}</a> : <span class="todo">{l.label}</span>}
-              </li>
+            profile.affiliation.map((line, i) => (
+              <>
+                {i > 0 && <br />}
+                <T v={line} />
+              </>
             ))
           }
-          <li>
-            <Icon name="pin" />
-            <T v={profile.location} />
-          </li>
+        </p>
+        <ul class="ilinks">
+          {
+            profile.links
+              .filter((l) => l.href)
+              .map((l) => (
+                <li>
+                  <Icon name={l.icon} />
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))
+          }
+          {
+            profile.location && (
+              <li>
+                <Icon name="pin" />
+                <T v={profile.location} />
+              </li>
+            )
+          }
         </ul>
         {
           business.available && (

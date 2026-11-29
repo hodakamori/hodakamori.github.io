@@ -38,13 +38,18 @@ const work = software.filter((s) => s.image);
     </ol>
   </section>
 
-  <div class="cta-band big">
-    <div>
-      <p>Interested?</p>
-      <span class="sub">
-        {business.email ? business.email : <span class="todo">Email</span>} · <T v={business.name} />
-      </span>
-    </div>
-    <ContactButton />
-  </div>
+  {
+    business.email && (
+      <div class="cta-band big">
+        <div>
+          <p>Interested?</p>
+          <span class="sub">
+            {business.email}
+            {business.name && ` · ${business.name}`}
+          </span>
+        </div>
+        <ContactButton />
+      </div>
+    )
+  }
 </Base>

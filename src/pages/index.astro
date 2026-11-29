@@ -37,10 +37,14 @@ const posts = (await getPosts()).slice(0, 3);
     <div class="sec-head"><h2>Work with me</h2><a href={withBase('/work/')}>Services →</a></div>
     <T as="p" class="sec-lead" v={business.pitch} />
     <Services />
-    <div class="cta-band">
-      <p>Have a project in mind?</p>
-      <ContactButton />
-    </div>
+    {
+      business.email && (
+        <div class="cta-band">
+          <p>Have a project in mind?</p>
+          <ContactButton />
+        </div>
+      )
+    }
   </section>
 
   <section>

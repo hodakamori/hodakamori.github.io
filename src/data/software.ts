@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import meganeImg from '../assets/software/megane.png';
 import livemdImg from '../assets/software/livemd.png';
+import torchPfImg from '../assets/software/torch-pf.png';
 
 export interface Software {
   name: string;
@@ -9,12 +10,17 @@ export interface Software {
   highlights?: string[];
   tags: string[];
   role: string;
-  license: string;
+  /** Licence name, shown as a tag on the Software page. */
+  license?: string;
+  /** Short status shown after the name, e.g. "Private repository". */
+  note?: string;
   links: { label: string; href: string }[];
   image?: ImageMetadata;
   imageAlt?: string;
   /** CSS object-position for the thumbnail crop. */
   imagePosition?: string;
+  /** Icon shown when there is no image (see components/Icon.astro). */
+  icon?: string;
 }
 
 export const software: Software[] = [
@@ -54,7 +60,9 @@ export const software: Software[] = [
     tags: ['Python', 'OpenMM', 'WebSocket', 'TypeScript'],
     role: 'Creator',
     license: 'MIT',
-    links: [{ label: 'GitHub', href: 'https://github.com/hodakamori/livemd' }],
+    note: 'Private repository',
+    // The repository is private for now; add its link here once it is public.
+    links: [],
     image: livemdImg,
     imageAlt: 'A gold nanowire being stretched in the LiveMD studio',
     imagePosition: '30% center',
@@ -67,6 +75,50 @@ export const software: Software[] = [
     tags: ['C++', 'Emscripten', 'RDKit'],
     role: 'Creator',
     license: 'BSD-3-Clause',
-    links: [{ label: 'GitHub', href: 'https://github.com/hodakamori/megane-rdkit' }],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/hodakamori/megane-rdkit' },
+      { label: 'npm', href: 'https://www.npmjs.com/package/megane-rdkit' },
+    ],
+  },
+  {
+    name: 'torch-pf',
+    tagline: 'Phase-field simulation of polymers in PyTorch',
+    description: 'A phase-field library for 2D and 3D polymer systems with GPU-accelerated spectral (FFT) solvers.',
+    highlights: [
+      'Cahn–Hilliard and Ohta–Kawasaki models in a single solver',
+      'Spinodal decomposition, nucleation and block-copolymer microphase separation',
+      'Solid walls and wetting through a surface-energy term',
+    ],
+    tags: ['Python', 'PyTorch', 'Phase field'],
+    role: 'Creator',
+    links: [{ label: 'GitHub', href: 'https://github.com/hodakamori/torch-pf' }],
+    image: torchPfImg,
+    imageAlt: 'Lamellar and cylindrical block-copolymer morphologies from an Ohta–Kawasaki simulation',
+    imagePosition: 'center',
+  },
+  {
+    name: 'cloud-hpc-template',
+    tagline: 'An HPC cluster on AWS in one command',
+    description:
+      'A Terraform template that builds a Slurm cluster on AWS ParallelCluster, with autoscaling CPU/GPU queues, shared EFS storage and Slurm accounting in RDS.',
+    highlights: [
+      'Compute scales to zero when idle',
+      'Private subnets by default, torn down with one command',
+      'LAMMPS build and benchmark scripts to verify the cluster',
+    ],
+    tags: ['Terraform', 'AWS', 'Slurm', 'HPC'],
+    role: 'Creator',
+    links: [{ label: 'GitHub', href: 'https://github.com/hodakamori/cloud-hpc-template' }],
+    icon: 'server',
+  },
+  {
+    name: 'ml-tutorial',
+    tagline: 'Machine learning for chemistry and materials',
+    description:
+      'Hands-on Jupyter notebooks on 56 topics, from descriptors and regression to Bayesian optimization, SHAP, symbolic regression, generative models, graph neural networks, docking and quantum chemistry.',
+    tags: ['Python', 'Jupyter', 'scikit-learn', 'PyTorch', 'RDKit'],
+    role: 'Author',
+    links: [{ label: 'GitHub', href: 'https://github.com/hodakamori/ml-tutorial' }],
+    icon: 'notebook',
   },
 ];

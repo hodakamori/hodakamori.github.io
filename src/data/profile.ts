@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 // Text in [brackets] is a placeholder: it is shown greyed out until you replace it.
 // Find the remaining ones with:  grep -rn '\[' src/data
+// Empty strings ('') hide the item instead.
 
 export const profile = {
   name: 'Hodaka Mori',
@@ -10,21 +11,30 @@ export const profile = {
    *  import photo from '../assets/photo.jpg';  then  photo: photo as ImageMetadata | undefined */
   photo: undefined as ImageMetadata | undefined,
   position: '[Position]',
-  department: '[Department]',
-  university: '[University]',
-  location: '[City, Country]',
+  /** One line each under the position in the sidebar. */
+  affiliation: ['Preferred Networks, Inc.'],
+  /** Empty hides the location line. */
+  location: '',
   bio: [
-    'I build methods and software for seeing and interacting with molecular simulations: a molecular viewer that runs the same way in notebooks, browsers and editors, and infrastructure for steering molecular dynamics in real time.',
-    '[A sentence on your field and background.]',
+    'I work on molecular simulation of polymers and interfaces, combining universal machine-learning interatomic potentials with molecular dynamics, and on software for seeing and interacting with simulations: a molecular viewer that runs in notebooks, browsers and editors, and real-time interactive molecular dynamics.',
+    'Before joining Preferred Networks, I worked in industry on adhesives and on resin–metal interfaces for automotive electronics, and received my Ph.D. from Osaka University in 2019 for molecular dynamics studies of those interfaces.',
   ],
-  /** Sidebar links. Leave href empty to show a placeholder. */
+  /** Sidebar links. A link with an empty href is not shown. */
   links: [
     { label: 'GitHub', href: 'https://github.com/hodakamori', icon: 'github' },
+    { label: 'ORCID', href: 'https://orcid.org/0009-0006-2647-576X', icon: 'orcid' },
     { label: 'Google Scholar', href: '', icon: 'scholar' },
-    { label: 'ORCID', href: '', icon: 'orcid' },
     { label: 'Email', href: '', icon: 'mail' },
   ],
   research: [
+    {
+      title: 'Reactive simulations with machine-learning potentials',
+      text: 'Polymerization and reactions in condensed phases with universal machine-learning interatomic potentials: time-dependent bond boosting, a PFP/MM hybrid for large systems, and topology reconstruction.',
+    },
+    {
+      title: 'Resin–metal interfaces and adhesion',
+      text: 'All-atom molecular dynamics of how resins fill nano-pores on metal surfaces and how the interface relaxes, from my doctoral work.',
+    },
     {
       title: 'Real-time interactive molecular dynamics',
       text: 'Pulling on atoms of a running simulation. Input becomes a bias force, so the dynamics stay physical.',
@@ -36,17 +46,20 @@ export const profile = {
   ],
 };
 
-const businessName = '[Business name]';
+/** Business name for consulting work. Empty leaves it out of the text. */
+const businessName = '';
+const through = businessName ? `, through ${businessName}` : '';
+const Through = businessName ? `Through ${businessName}, I` : 'I';
 
 export const business = {
   name: businessName,
   /** Shows the "Available for projects" box in the sidebar. */
   available: true,
-  /** Address the "Get in touch" buttons write to. Empty shows a placeholder. */
+  /** Address the "Get in touch" buttons write to. Empty hides those buttons. */
   email: '',
-  summary: `Scientific software and molecular simulation, through ${businessName}.`,
-  pitch: `Through ${businessName}, I take on projects in scientific software and molecular simulation for companies and research groups.`,
-  intro: `Through ${businessName}, I help companies and research groups build software for molecular simulation: from a one-off visualization to a maintained tool.`,
+  summary: `Scientific software and molecular simulation${through}.`,
+  pitch: `${Through} take on projects in scientific software and molecular simulation for companies and research groups.`,
+  intro: `${Through} help companies and research groups build software for molecular simulation: from a one-off visualization to a maintained tool.`,
   services: [
     {
       icon: 'code',

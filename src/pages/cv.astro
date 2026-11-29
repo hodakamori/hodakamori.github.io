@@ -26,16 +26,11 @@ const sections: { title: string; entries: CvEntry[] }[] = [
       <p class="page-lead">Last updated {cv.updated}.</p>
     </div>
     {
-      cv.pdf ? (
+      cv.pdf && (
         <a class="btn-solid" href={withBase(cv.pdf)}>
           <Icon name="download" />
           Download PDF
         </a>
-      ) : (
-        <span class="btn-solid is-todo" title="Set cv.pdf in src/data/cv.ts">
-          <Icon name="download" />
-          Download PDF
-        </span>
       )
     }
   </div>

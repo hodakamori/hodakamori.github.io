@@ -553,6 +553,17 @@ h3 {
   margin-left: 8px;
   letter-spacing: 0;
 }
+.sw-note {
+  font: 500 12px var(--body);
+  font-style: normal;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 7px;
+  margin-left: 8px;
+  vertical-align: 2px;
+  letter-spacing: 0;
+}
 .sd {
   color: var(--ink-2);
   font-size: 15.5px;

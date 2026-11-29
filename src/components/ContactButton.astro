@@ -6,16 +6,13 @@ interface Props {
   class?: string;
 }
 const { label = 'Get in touch', class: className = 'btn-solid' } = Astro.props;
+// Without business.email the button is not rendered (callers also hide their call-to-action band).
 ---
 
 {
-  business.email ? (
+  business.email && (
     <a class={className} href={`mailto:${business.email}`}>
       {label}
     </a>
-  ) : (
-    <span class:list={[className, 'is-todo']} title="Set business.email in src/data/profile.ts">
-      {label}
-    </span>
   )
 }

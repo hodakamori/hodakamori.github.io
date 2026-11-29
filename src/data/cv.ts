@@ -1,5 +1,5 @@
 // Curriculum vitae. Invited talks are taken from publications.ts (type: 'talk', note: 'Invited').
-// Text in [brackets] is a placeholder and is shown greyed out.
+// Text in [brackets] is a placeholder and is shown greyed out. An empty list hides its section.
 
 export interface CvEntry {
   period: string;
@@ -9,23 +9,26 @@ export interface CvEntry {
 
 export const cv = {
   updated: 'November 2026',
-  /** Path of a PDF version, e.g. '/cv.pdf' with the file in public/. Empty shows a placeholder button. */
+  /** Path of a PDF version, e.g. '/cv.pdf' with the file in public/. Empty hides the button. */
   pdf: '',
   positions: [
-    { period: '[20XX]–present', title: '[Position]', detail: '[Department, University]' },
-    { period: '[20XX]–[20XX]', title: '[Position]', detail: '[Institution]' },
+    { period: '[20XX]–present', title: 'Preferred Networks, Inc.', detail: '[Position]' },
+    { period: '[20XX]–[20XX]', title: 'DENSO Corporation', detail: '[Position]' },
+    { period: '[20XX]–[20XX]', title: 'Toagosei Co., Ltd.', detail: '[Position]' },
   ] as CvEntry[],
   education: [
-    { period: '[20XX]', title: 'Ph.D. in [Field]', detail: '[University] · Advisor: [Name]' },
-    { period: '[20XX]', title: 'M.S. in [Field]', detail: '[University]' },
+    {
+      period: '2019',
+      title: 'Ph.D., Osaka University',
+      detail: 'Thesis: Pore Effects and Local Viscoelasticity at Resin-Metal Interfaces Studied by MD Simulation',
+    },
   ] as CvEntry[],
-  awards: [
-    { period: '[20XX]', title: '[Award name]', detail: '[Awarding body]' },
-    { period: '[20XX]–[20XX]', title: '[Grant name]', detail: '[Funding agency] · Principal investigator' },
-  ] as CvEntry[],
+  awards: [] as CvEntry[],
   skills: [
-    { area: 'Languages', items: 'Rust, TypeScript, Python, C++' },
-    { area: 'Simulation', items: 'OpenMM, molecular dynamics' },
+    { area: 'Simulation', items: 'Molecular dynamics, machine-learning interatomic potentials, phase-field methods, OpenMM, LAMMPS' },
+    { area: 'Machine learning', items: 'PyTorch, scikit-learn, Gaussian processes, graph neural networks, Bayesian optimization' },
+    { area: 'Languages', items: 'Python, Rust, TypeScript, C++' },
     { area: 'Web & graphics', items: 'WebAssembly, Three.js / WebGL, React' },
+    { area: 'Infrastructure', items: 'AWS, Terraform, Slurm' },
   ],
 };
